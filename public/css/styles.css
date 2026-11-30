@@ -1,0 +1,1345 @@
+/* ============================================================
+   Ventura Dental — Custom styles (Bootstrap override layer)
+   Always load AFTER bootstrap.min.css
+   ============================================================ */
+
+:root {
+    /* The previous #b5924c is retained as the decorative brand accent.
+       Functional gold must remain readable on cream and behind white text. */
+    --gold-brand: #b5924c;
+    --gold: #80611f;
+    --gold-hover: #684b16;
+    --gold-light: #b5924c;
+    --gold-pale: #f5efe4;
+    --dark: #1a1612;
+    --mid: #4a3f30;
+    --border: #d9c9a8;
+    --white-bg: #fffdf9;
+    --bg: #e8e0d4;
+
+    /* Complementary accents — used only as icon-badge tints on the
+     dashboard shell, never as text or borders. Gold stays the
+     dominant brand color everywhere else. */
+    --sage: #6f8a5f;
+    --sage-pale: #eef2ea;
+    --terracotta: #a8664f;
+    --terracotta-pale: #f4e9e6;
+    --dusty-blue: #5c7c93;
+    --dusty-blue-pale: #e9eef2;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: "Jost", "Segoe UI", sans-serif;
+    font-weight: 300;
+    background-color: var(--bg);
+    color: var(--dark);
+    background-image:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(181, 146, 76, 0.08) 0%,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 80% 80%,
+            rgba(181, 146, 76, 0.06) 0%,
+            transparent 50%
+        );
+}
+
+/* Shared Gold Button */
+.vd-btn-gold {
+    background: var(--gold);
+    color: #fff !important;
+    border: none;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition:
+        background 0.2s,
+        transform 0.15s;
+}
+.vd-btn-gold:hover {
+    background: var(--mid);
+    transform: translateY(-1px);
+}
+
+.vd-btn-outline {
+    background: transparent;
+    color: var(--mid);
+    border: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition:
+        border-color 0.2s,
+        color 0.2s;
+}
+.vd-btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* Custom Inputs */
+.vd-label {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+}
+
+.vd-input {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    box-shadow: none !important;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--dark);
+    font-family: "Jost", sans-serif;
+}
+.vd-input:focus {
+    border-bottom-color: var(--gold) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+.vd-input::placeholder {
+    color: #ccc;
+}
+
+.vd-radio {
+    accent-color: var(--gold);
+}
+.vd-checkbox {
+    accent-color: var(--gold);
+}
+
+/* Section label */
+.vd-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 2rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.vd-section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* Form page background */
+.vd-form-page {
+    background-color: var(--bg);
+    min-height: 100vh;
+    background-image:
+        radial-gradient(
+            ellipse at 20% 20%,
+            rgba(181, 146, 76, 0.08) 0%,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 80% 80%,
+            rgba(181, 146, 76, 0.06) 0%,
+            transparent 50%
+        );
+}
+
+/* Form card wrapper */
+.vd-page-card {
+    background: var(--white-bg) !important;
+    border-color: var(--border) !important;
+    border-radius: 4px !important;
+    box-shadow:
+        0 8px 48px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Branding */
+.vd-logo-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    font-style: italic;
+}
+.vd-logo-ventura {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 38px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--dark);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+}
+.vd-logo-ventura .vd-cross {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--gold);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 1px;
+    border-radius: 2px;
+    position: relative;
+    top: -1px;
+}
+.vd-cross {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--gold);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 1px;
+    border-radius: 2px;
+    position: relative;
+    top: -1px;
+}
+.vd-logo-sub {
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    font-weight: 400;
+    margin-top: 4px;
+}
+.vd-clinic-meta {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--mid);
+}
+.vd-clinic-meta strong {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--dark);
+    margin-bottom: 4px;
+}
+
+/* Page title */
+.vd-page-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--dark);
+}
+
+/* Toast notification */
+.vd-toast {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: min(92vw, 360px);
+    max-width: min(92vw, 420px);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    background: var(--white-bg);
+    color: var(--dark);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+.vd-toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+.vd-toast.error {
+    border-left-color: #8a3d3d;
+}
+.vd-toast-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+.vd-toast.error .vd-toast-icon {
+    background: #f7e6e6;
+    color: #8a3d3d;
+}
+.vd-toast-body {
+    flex: 1;
+}
+.vd-toast-title {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.vd-toast.error .vd-toast-title {
+    color: #8a3d3d;
+}
+.vd-toast-message {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--mid);
+}
+.vd-toast-close {
+    border: none;
+    background: transparent;
+    color: var(--mid);
+    font-size: 18px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+}
+.vd-toast-close:hover {
+    color: var(--gold);
+}
+
+@media (min-width: 992px) {
+    .vd-toast {
+        right: 24px;
+        bottom: 24px;
+        left: auto;
+        transform: translateY(20px);
+    }
+}
+
+@media (max-width: 991px) {
+    .vd-toast {
+        left: 50%;
+        bottom: 16px;
+        transform: translate(-50%, 20px);
+    }
+    .vd-toast.show {
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Clinic radio cards */
+.vd-clinic-card {
+    cursor: pointer;
+}
+.vd-clinic-card-inner {
+    border: 1px solid var(--border);
+    background: var(--white-bg);
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+    position: relative;
+}
+.vd-clinic-card-inner.selected {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+}
+.vd-clinic-card-inner.selected::after {
+    content: "\2713";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 12px;
+    color: var(--gold);
+}
+.vd-clinic-tag {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+.vd-clinic-name {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+.vd-clinic-address {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+}
+
+/* Notice */
+.vd-notice {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold-light);
+}
+.vd-notice-icon {
+    color: var(--gold);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* HQ Table */
+.vd-hq-table {
+    font-size: 13px;
+    font-weight: 300;
+}
+.vd-hq-table thead th {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+}
+.vd-hq-table tbody tr {
+    border-bottom: 1px solid #f0e8d8;
+}
+.vd-hq-table tbody tr:hover {
+    background: #fdf8f0;
+}
+.vd-hq-table td {
+    padding: 10px 0;
+    vertical-align: middle;
+}
+
+/* Minors box */
+.vd-minors-box {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold-light);
+}
+.vd-minors-label {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+}
+
+/* Conditions checklist */
+.vd-check-item {
+    border-bottom: 1px solid #f0e8d8;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+.vd-check-item:hover {
+    color: var(--gold);
+}
+
+/* Consent box */
+.vd-consent-box {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+}
+.vd-consent-name {
+    display: inline-block !important;
+    width: auto !important;
+    min-width: 180px;
+    border: none !important;
+    border-bottom: 1px solid var(--dark) !important;
+    border-radius: 0 !important;
+    padding: 0 4px !important;
+    background: transparent !important;
+    font-size: 13px;
+}
+
+/* Success */
+.vd-success-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+.vd-booking-ref {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 24px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+}
+
+/* Modal */
+.vd-modal-content,
+.vd-modal-bs {
+    background: var(--white-bg) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 28px rgba(74, 63, 48, 0.16);
+    font-family: "Jost", sans-serif;
+}
+.vd-modal-title {
+    font-family: "Cormorant Garamond", serif;
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+/* Confirmation dialogs: clear title, message, and action hierarchy. */
+.vd-confirm-modal .modal-header,
+.vd-confirm-header {
+    border-bottom: 1px solid var(--border) !important;
+    padding-bottom: 1rem !important;
+}
+.vd-confirm-modal .modal-body {
+    color: #5f6772;
+    line-height: 1.65;
+    padding-bottom: 1.25rem;
+    padding-top: 1.15rem;
+}
+.vd-confirm-modal .modal-footer {
+    background: rgba(181, 146, 76, 0.04);
+    border-top: 1px solid rgba(181, 146, 76, 0.14) !important;
+    padding: 0.9rem 1rem 1rem;
+}
+
+/* Reusable staff confirmation and data-entry dialog. */
+.vd-stacked-action-modal {
+    z-index: var(--vd-action-modal-z);
+}
+.vd-stacked-action-backdrop {
+    z-index: var(--vd-action-backdrop-z);
+}
+.vd-staff-action-modal {
+    overflow: hidden;
+}
+.vd-staff-action-modal .modal-header {
+    align-items: center;
+    padding: 1.25rem 1.35rem 1rem !important;
+}
+.vd-staff-action-modal .modal-body {
+    padding: 1.15rem 1.35rem 1.3rem;
+}
+.vd-staff-action-modal .modal-footer {
+    gap: 0.5rem;
+    padding: 0.9rem 1.35rem 1.1rem;
+}
+.vd-action-modal-icon {
+    align-items: center;
+    background: rgba(181, 146, 76, 0.13);
+    border: 1px solid rgba(181, 146, 76, 0.25);
+    border-radius: 50%;
+    color: var(--gold);
+    display: inline-flex;
+    flex: 0 0 42px;
+    font-size: 1.25rem;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+}
+.vd-action-modal-icon-success {
+    background: #eaf3de;
+    border-color: #c3e0a0;
+    color: #3b6d11;
+}
+.vd-action-modal-icon-warning {
+    background: #fff5dc;
+    border-color: #ead19b;
+    color: #936c17;
+}
+.vd-action-modal-icon-danger {
+    background: #fcebeb;
+    border-color: #f0b8b8;
+    color: #a32d2d;
+}
+.vd-action-modal-kicker {
+    color: var(--mid);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.1rem;
+    text-transform: uppercase;
+}
+.vd-action-modal-message {
+    color: #5f6772;
+    font-size: 0.92rem;
+}
+.vd-action-modal-details {
+    background: rgba(181, 146, 76, 0.06);
+    border: 1px solid rgba(181, 146, 76, 0.18);
+    border-radius: 10px;
+    margin-top: 1rem;
+    padding: 0.35rem 0.9rem;
+}
+.vd-action-modal-detail {
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(181, 146, 76, 0.13);
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 105px minmax(0, 1fr);
+    padding: 0.65rem 0;
+}
+.vd-action-modal-detail:last-child {
+    border-bottom: 0;
+}
+.vd-action-modal-detail-label {
+    color: var(--mid);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.vd-action-modal-detail-value {
+    color: var(--dark);
+    font-size: 0.86rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.vd-action-modal-fields {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1rem;
+}
+.vd-action-modal-field .form-label {
+    margin-bottom: 0.35rem;
+}
+.vd-action-modal-help {
+    color: var(--mid);
+    font-size: 0.72rem;
+    margin-top: 0.35rem;
+}
+.vd-action-modal-error {
+    background: #fcebeb;
+    border: 1px solid #f0b8b8;
+    border-radius: 7px;
+    color: #a32d2d;
+    font-size: 0.78rem;
+    margin-top: 0.9rem;
+    padding: 0.65rem 0.75rem;
+}
+@media (max-width: 575px) {
+    .vd-staff-action-modal .modal-header,
+    .vd-staff-action-modal .modal-body,
+    .vd-staff-action-modal .modal-footer {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    .vd-action-modal-detail {
+        grid-template-columns: 85px minmax(0, 1fr);
+    }
+}
+
+.vd-receipt-preview-dialog {
+    max-width: min(720px, calc(100vw - 2rem));
+}
+.vd-receipt-preview-modal {
+    height: min(820px, 88vh);
+    overflow: hidden;
+}
+.vd-receipt-preview-modal .modal-header,
+.vd-receipt-preview-modal .modal-footer {
+    border-color: rgba(181, 146, 76, 0.18);
+    padding: 1rem 1.25rem;
+}
+.vd-receipt-preview-modal .modal-body {
+    align-items: center;
+    background: #f3eee4;
+    display: flex;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+    padding: 1rem !important;
+    position: relative;
+}
+.vd-receipt-preview-image {
+    display: block;
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    width: auto;
+}
+.vd-receipt-preview-image.is-ready {
+    opacity: 1;
+}
+.vd-receipt-preview-loading {
+    align-items: center;
+    background: #fffdf9;
+    color: var(--mid);
+    display: flex;
+    gap: 0.65rem;
+    inset: 0;
+    justify-content: center;
+    position: absolute;
+    z-index: 1;
+}
+@media (max-width: 575px) {
+    .vd-receipt-preview-dialog {
+        max-width: none;
+        margin: 0.5rem;
+    }
+    .vd-receipt-preview-modal {
+        height: calc(100vh - 1rem);
+    }
+    .vd-receipt-preview-modal .modal-header,
+    .vd-receipt-preview-modal .modal-footer {
+        padding: 0.85rem 1rem;
+    }
+    .vd-receipt-preview-modal .modal-body {
+        padding: 0.5rem !important;
+    }
+}
+
+/* Navbar */
+.vd-navbar {
+    background-color: var(--white-bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 10px rgba(181, 146, 76, 0.1);
+}
+.vd-logo {
+    height: 60px;
+}
+.vd-form-logo-img {
+    display: block;
+    width: auto;
+    max-width: 220px;
+    height: 64px;
+    object-fit: contain;
+    object-position: left center;
+}
+.vd-report-logo-img {
+    display: block;
+    max-width: 190px;
+    max-height: 58px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+.vd-nav-link {
+    color: var(--dark) !important;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    position: relative;
+    transition: color 0.2s;
+}
+.vd-nav-link::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition:
+        width 0.3s,
+        left 0.3s;
+    transform: translateX(-50%);
+}
+.vd-nav-link:hover {
+    color: var(--gold) !important;
+}
+.vd-nav-link:hover::after {
+    width: 100%;
+}
+
+/* Hero */
+.vd-hero {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(
+            rgba(181, 146, 76, 0.08) 70%,
+            rgba(255, 253, 249, 0.8) 100%
+        ),
+        url("../assets/herov3.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.vd-hero-title {
+    font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+}
+.vd-highlight {
+    color: var(--gold-light);
+}
+.vd-hero-sub {
+    font-size: 1rem;
+    color: var(--mid);
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* Index sections */
+.vd-section-heading {
+    font-size: 2rem;
+    color: var(--gold);
+}
+.vd-section-white {
+    background-color: var(--white-bg);
+}
+
+.vd-service-card {
+    background-color: var(--gold-pale) !important;
+    border-color: var(--border) !important;
+    border-radius: 12px !important;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+.vd-service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(181, 146, 76, 0.2);
+}
+.vd-service-card .card-img-top {
+    border-radius: 12px 12px 0 0;
+}
+
+.vd-about-card {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+}
+.vd-about-text {
+    font-size: 1.15rem;
+    color: var(--mid);
+    line-height: 1.7;
+}
+
+.vd-clinic-card-index {
+    background-color: var(--white-bg) !important;
+    border-color: var(--border) !important;
+    border-radius: 12px !important;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+    padding-bottom: 8px;
+}
+.vd-clinic-card-index:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(181, 146, 76, 0.2);
+}
+
+.vd-contact-bg {
+    background-color: var(--gold-pale);
+}
+.vd-contact-heading {
+    font-size: 2.2rem;
+    color: var(--gold);
+}
+.vd-form-card {
+    background: var(--white-bg);
+    border-color: var(--border) !important;
+    border-radius: 12px !important;
+}
+.vd-link {
+    color: var(--gold);
+    text-decoration: none;
+}
+.vd-link:hover {
+    color: var(--mid);
+}
+
+.vd-footer {
+    background-color: var(--gold);
+}
+
+/* ============================================================
+   Schedule picker — ventura_booking_form.php
+   ============================================================ */
+
+/* Prompt (before clinic is selected) */
+.vd-schedule-prompt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    background: var(--gold-pale);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--mid);
+    margin-bottom: 8px;
+}
+
+/* Loading state */
+.vd-schedule-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: var(--mid);
+}
+.vd-schedule-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: vd-spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes vd-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Empty state */
+.vd-schedule-empty {
+    padding: 16px 18px;
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--mid);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* Schedule cards grid */
+.vd-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+/* Individual schedule card */
+.vd-schedule-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white-bg);
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition:
+        border-color 0.2s,
+        background 0.2s,
+        transform 0.15s;
+    position: relative;
+    text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.vd-schedule-card:hover:not(.full) {
+    border-color: var(--gold-light);
+    background: var(--gold-pale);
+    transform: translateY(-2px);
+}
+.vd-schedule-card.selected {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+}
+.vd-schedule-card.selected::after {
+    content: "\2713";
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 11px;
+    color: var(--gold);
+}
+.vd-schedule-card.full {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--bg);
+}
+
+/* Date block inside card */
+.vd-schedule-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+}
+.vd-schedule-dayname {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.vd-schedule-daynum {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1;
+}
+.vd-schedule-month {
+    font-size: 10px;
+    color: var(--mid);
+    letter-spacing: 0.06em;
+}
+
+.vd-schedule-window {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 600;
+}
+.vd-schedule-window i { color: var(--gold); }
+.vd-schedule-arrival {
+    color: var(--mid);
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+/* Slots remaining badge */
+.vd-schedule-slots {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: #eaf3de;
+    color: #3b6d11;
+}
+.vd-schedule-slots.low {
+    background: #faeeda;
+    color: #854f0b;
+}
+.vd-schedule-slots.full {
+    background: #fcebeb;
+    color: #a32d2d;
+}
+
+/* ---------------------------------------------------------------
+   Booking wizard: step navigation
+   --------------------------------------------------------------- */
+.vd-wizard-steps {
+    display: flex;
+    align-items: center;
+}
+.vd-wizard-step {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+.vd-wizard-step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--white-bg);
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    transition:
+        border-color 0.2s,
+        background 0.2s,
+        color 0.2s;
+}
+.vd-wizard-step.active .vd-wizard-step-circle {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+}
+.vd-wizard-step.done .vd-wizard-step-circle {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+.vd-wizard-step-label {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--mid);
+    margin-left: 8px;
+    white-space: nowrap;
+}
+.vd-wizard-step.active .vd-wizard-step-label {
+    color: var(--dark);
+    font-weight: 500;
+}
+.vd-wizard-step-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin: 0 10px;
+}
+.vd-wizard-step.done + .vd-wizard-step-line {
+    background: var(--gold);
+}
+
+/* ---------------------------------------------------------------
+   Booking wizard: dynamic service cards
+   --------------------------------------------------------------- */
+.vd-svc-category {
+    margin-bottom: 6px;
+}
+.vd-svc-category-head {
+    cursor: pointer;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    color: var(--mid);
+}
+.vd-svc-category-head i {
+    color: var(--gold);
+    font-size: 13px;
+    transition: transform 0.15s;
+}
+.vd-svc-category-head.collapsed i {
+    transform: rotate(-90deg);
+}
+.vd-svc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    padding: 14px 4px 20px;
+}
+.vd-svc-card {
+    border: 1px solid var(--border);
+    background: var(--white-bg);
+    border-radius: 10px;
+    padding: 0 0 14px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+.vd-svc-card:hover {
+    border-color: var(--gold-light);
+}
+.vd-svc-card.selected {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+}
+.vd-svc-card.selected::after {
+    content: "\2713";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 12px;
+    color: #fff;
+    background: var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+}
+.vd-svc-card-media {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: var(--gold-pale);
+    color: var(--mid);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.vd-svc-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.vd-svc-card-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--dark);
+    letter-spacing: 0.02em;
+    padding: 0 14px;
+}
+.vd-svc-card-desc {
+    font-size: 11.5px;
+    color: var(--mid);
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------
+   Booking wizard: review modal summary rows
+   --------------------------------------------------------------- */
+.vd-summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+}
+.vd-summary-lbl {
+    color: var(--mid);
+}
+.vd-summary-val {
+    color: var(--dark);
+    font-weight: 500;
+    text-align: right;
+}
+
+/* ============================================================
+   Accessibility and readability foundation
+   ============================================================ */
+
+body {
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.vd-btn-gold,
+.vd-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.vd-btn-gold:hover,
+.vd-btn-gold:focus-visible {
+    background: var(--gold-hover);
+}
+
+.vd-label,
+.vd-section-label {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+}
+
+.vd-input {
+    min-height: 44px;
+    padding: 9px 12px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    background: var(--white-bg) !important;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+textarea.vd-input {
+    min-height: 104px;
+}
+
+.vd-input::placeholder {
+    color: #746957;
+    opacity: 0.8;
+}
+
+/* Keep masked passwords legible without exposing their characters. */
+.vd-auth-input-wrap > input.vd-auth-input {
+    box-sizing: border-box;
+    height: 44px;
+}
+
+.vd-dash-body .vd-auth-input-wrap > input.vd-auth-input {
+    height: 52px;
+}
+
+input.vd-auth-input[type="password"] {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+input.vd-auth-input[type="password"]::placeholder {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: normal;
+}
+
+.vd-input:focus,
+.vd-input:focus-visible {
+    border-color: var(--gold) !important;
+    outline: 3px solid rgba(128, 97, 31, 0.24) !important;
+    outline-offset: 1px;
+    box-shadow: none !important;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid rgba(128, 97, 31, 0.4);
+    outline-offset: 2px;
+}
+
+.vd-radio,
+.vd-checkbox,
+.form-check-input {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+}
+
+.vd-section-label,
+.vd-schedule-dayname,
+.vd-schedule-month,
+.vd-schedule-slots,
+.vd-wizard-step-label,
+.vd-svc-card-desc {
+    font-size: 12px;
+}
+
+/* A restrained transition for user-initiated dashboard navigation. */
+.vd-dash-content.vd-content-enter {
+    animation: vd-content-enter 190ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes vd-content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vd-dash-content.vd-content-enter {
+        animation: none;
+    }
+}

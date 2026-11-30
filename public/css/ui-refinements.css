@@ -1,0 +1,732 @@
+/*
+ * Ventura UI refinement layer
+ *
+ * This file is intentionally loaded after dashboard.css. It is the single
+ * supplementary layer for shared tokens and recently introduced components.
+ * Established dashboard components remain owned by dashboard.css.
+ */
+
+:root {
+    --vd-text-xs: 0.75rem;
+    --vd-text-sm: 0.8125rem;
+    --vd-text-md: 0.9375rem;
+    --vd-control-height: 44px;
+    --vd-radius-sm: 8px;
+    --vd-radius-md: 12px;
+    --vd-radius-lg: 16px;
+    --vd-surface: #fffdf9;
+    --vd-surface-subtle: #f8f2e8;
+    --vd-surface-action: #fcf7ee;
+    --vd-border: #dfcfb1;
+    --vd-text: #2f2923;
+    --vd-text-muted: #70665b;
+    --vd-gold-dark: #765716;
+}
+
+.vd-dash-body {
+    color: var(--vd-text);
+    font-size: var(--vd-text-md);
+}
+
+.vd-dash-body small,
+.vd-dash-body .small,
+.vd-dash-body .vd-topbar-date {
+    font-size: var(--vd-text-sm);
+    line-height: 1.5;
+}
+
+.vd-dash-body .vd-label {
+    font-size: var(--vd-text-xs);
+    line-height: 1.35;
+}
+
+.vd-dash-body :is(.vd-nav-section, .vd-welcome-greet, .vd-stat-label, .vd-profile-label, .vd-label),
+.vd-dash-body .vd-profile-overview-item dt,
+.vd-dash-body .vd-profile-overview-section-heading > span {
+    color: var(--vd-text-muted);
+}
+
+.vd-dash-body .vd-dash-card-title {
+    color: var(--vd-text);
+}
+
+.vd-dash-body .vd-nav-item:not(.active) .vd-nav-icon {
+    background: #f2eee7;
+    color: var(--vd-text-muted);
+}
+
+.vd-dash-body .vd-role-badge {
+    background: #f2eee7;
+    color: var(--vd-text-muted);
+}
+
+@media screen {
+    .vd-dash-body :is(.vd-appt-table, .vd-report-table) th {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    .vd-dash-body :is(.vd-appt-table, .vd-report-table) .vd-status {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: 0;
+        text-transform: none;
+        padding: 5px 9px;
+        border-radius: 5px;
+    }
+
+    .vd-dash-body .vd-appt-table.vd-responsive-table th.vd-table-actions-column {
+        background: #f8f3e9;
+        border-left: 0;
+    }
+
+    .vd-dash-body .vd-appt-table.vd-responsive-table td.vd-table-actions-column {
+        background: var(--white-bg);
+        border-left: 0;
+    }
+
+    .vd-dash-body .vd-appt-table.vd-responsive-table :is(tr:hover, tr.vd-action-row-open) td.vd-table-actions-column {
+        background: #faf7f0;
+    }
+
+    .vd-dash-body :is(.vd-appt-table, .vd-report-table) :is(.vd-appt-action-toggle, .vd-btn-outline) {
+        background: var(--white-bg);
+        border: 1px solid #c8bca9;
+        color: var(--vd-text);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        min-height: 44px;
+    }
+
+    .vd-dash-body :is(.vd-appt-table, .vd-report-table) :is(.vd-appt-action-toggle, .vd-btn-outline):is(:hover, [aria-expanded="true"]) {
+        background: #f2eee7;
+        color: var(--vd-text);
+    }
+
+    .vd-dash-body :is(.vd-appt-table, .vd-report-table) :is(.vd-appt-action-toggle, .vd-btn-outline):focus-visible {
+        outline: 2px solid #805f1c;
+        outline-offset: 3px;
+    }
+}
+
+.vd-dash-body .btn,
+.vd-dash-body .form-control,
+.vd-dash-body .form-select,
+.vd-dash-body button,
+.vd-dash-body [role="button"] {
+    min-height: var(--vd-control-height);
+}
+
+.vd-dash-body .btn {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.45rem;
+    justify-content: center;
+}
+
+/* Patient feedback stays above floating page actions and within immediate view. */
+.vd-patient-toast {
+    bottom: auto;
+    left: auto;
+    right: 24px;
+    top: 84px;
+    transform: translateY(-12px);
+}
+
+.vd-patient-toast.show {
+    transform: translateY(0);
+}
+
+.vd-patient-toast .vd-toast-close {
+    align-items: center;
+    display: inline-flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    min-height: 32px;
+    min-width: 32px;
+}
+
+.vd-patient-toast.vd-toast-error .vd-toast-icon {
+    background: #f7e6e6;
+    color: #8a3d3d;
+}
+
+.depositError {
+    font-size: var(--vd-text-sm);
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* Statuses outside the primary appointment filters use a compact select. */
+.vd-status-more-select {
+    background-color: var(--vd-surface);
+    border: 1px solid var(--vd-border);
+    border-radius: var(--vd-radius-sm);
+    color: var(--vd-text);
+    font: 500 var(--vd-text-sm) "Jost", sans-serif;
+    min-height: 40px;
+    min-width: 172px;
+    padding: 7px 36px 7px 12px;
+}
+
+.vd-table-icon-btn {
+    min-height: var(--vd-control-height);
+    min-width: var(--vd-control-height);
+}
+
+/* Shared non-appointment modal readability. */
+.vd-modal-content .modal-body {
+    color: var(--vd-text);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.vd-modal-content .modal-title {
+    line-height: 1.15;
+}
+
+.vd-table-details-item dt,
+.vd-action-modal-kicker {
+    font-size: var(--vd-text-xs);
+}
+
+.vd-table-details-item dd {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Reduce nested card weight while retaining clear major regions. */
+.vd-dash-card {
+    border-radius: var(--vd-radius-lg);
+    box-shadow: 0 2px 6px rgba(54, 42, 25, 0.045);
+}
+
+.vd-stat-card,
+.vd-queue-overview-card {
+    box-shadow: none;
+}
+
+.vd-dashboard-welcome {
+    align-items: end;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.vd-dashboard-review-btn {
+    flex: 0 0 auto;
+}
+
+.vd-dashboard-review-count {
+    align-items: center;
+    background: #f0e4cb;
+    border-radius: 999px;
+    color: var(--vd-gold-dark);
+    display: inline-flex;
+    font-size: var(--vd-text-xs);
+    font-weight: 600;
+    height: 24px;
+    justify-content: center;
+    min-width: 24px;
+    padding-inline: 7px;
+}
+
+/* Today’s Queue prioritizes the live state and one clear next step. */
+.vd-queue-state {
+    align-items: start;
+    display: grid;
+    gap: 6px;
+    min-width: 160px;
+}
+
+.vd-queue-state .vd-status {
+    justify-self: start;
+}
+
+.vd-queue-state > span:last-child,
+.vd-queue-action-note {
+    color: var(--vd-text-muted);
+    font-size: var(--vd-text-sm);
+    line-height: 1.4;
+}
+
+.vd-queue-row-current > td:first-child {
+    box-shadow: inset 4px 0 0 #375a67;
+}
+
+.vd-queue-row-next > td:first-child {
+    box-shadow: inset 4px 0 0 #96701b;
+}
+
+.vd-queue-action-cell {
+    min-width: 340px;
+}
+
+.vd-queue-primary-action,
+.vd-queue-secondary-action {
+    white-space: nowrap;
+}
+
+.vd-queue-action-group {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.vd-finished-today {
+    border-top: 1px solid var(--vd-border);
+}
+
+/* Final billing keeps service correction inside the existing transaction. */
+.vd-billing-service-editor {
+    border-block: 1px solid var(--vd-border);
+    padding-block: 18px;
+}
+
+.vd-billing-service-editor-head {
+    align-items: start;
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.vd-billing-service-editor-head h6 {
+    color: var(--vd-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin: 0 0 3px;
+}
+
+.vd-billing-service-editor-head p,
+.vd-billing-service-editor-head > span,
+.vd-billing-service-feedback {
+    color: var(--vd-text-muted);
+    font-size: var(--vd-text-sm);
+    line-height: 1.45;
+    margin: 0;
+}
+
+.vd-billing-service-editor-head > span {
+    flex: 0 0 auto;
+    font-weight: 500;
+}
+
+.vd-billing-service-groups {
+    display: grid;
+    gap: 14px;
+}
+
+.vd-billing-service-group {
+    border: 0;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+}
+
+.vd-billing-service-group legend {
+    color: var(--vd-text-muted);
+    float: none;
+    font-size: var(--vd-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    width: auto;
+}
+
+.vd-billing-service-options {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vd-billing-service-option {
+    align-items: center;
+    background: var(--vd-surface);
+    border: 1px solid var(--vd-border);
+    border-radius: var(--vd-radius-sm);
+    cursor: pointer;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: auto 1fr auto;
+    min-height: 46px;
+    padding: 9px 11px;
+}
+
+.vd-billing-service-option:has(input:checked) {
+    background: var(--vd-surface-action);
+    border-color: #a98231;
+}
+
+.vd-billing-service-option:has(input:disabled:not(:checked)) {
+    cursor: not-allowed;
+    opacity: 0.48;
+}
+
+.vd-billing-service-option input {
+    accent-color: #8a681f;
+    height: 17px;
+    margin: 0;
+    width: 17px;
+}
+
+.vd-billing-service-option span,
+.vd-billing-service-option strong,
+.vd-billing-service-option small {
+    display: block;
+    min-width: 0;
+}
+
+.vd-billing-service-option strong {
+    color: var(--vd-text);
+    font-size: var(--vd-text-sm);
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.vd-billing-service-option small {
+    color: var(--vd-text-muted);
+    font-size: var(--vd-text-xs);
+}
+
+.vd-billing-service-option > i {
+    color: var(--vd-gold-dark);
+    opacity: 0;
+}
+
+.vd-billing-service-option:has(input:checked) > i {
+    opacity: 1;
+}
+
+.vd-billing-service-feedback {
+    margin-top: 10px;
+}
+
+.vd-billing-service-feedback.is-changed {
+    color: #765716;
+}
+
+.vd-billing-service-feedback.is-error {
+    color: #9c2f2f;
+}
+
+@media (max-width: 575.98px) {
+    .vd-billing-service-editor-head {
+        display: grid;
+        gap: 6px;
+    }
+
+    .vd-billing-service-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+.vd-finished-today > summary {
+    align-items: center;
+    color: var(--vd-text);
+    cursor: pointer;
+    display: grid;
+    font-size: var(--vd-text-md);
+    font-weight: 500;
+    gap: 10px;
+    grid-template-columns: 1fr auto auto;
+    list-style: none;
+    min-height: 52px;
+    padding: 10px 2px;
+}
+
+.vd-finished-today > summary::-webkit-details-marker {
+    display: none;
+}
+
+.vd-finished-today > summary > span:first-child {
+    align-items: center;
+    display: inline-flex;
+    gap: 8px;
+}
+
+.vd-finished-today > summary > span:first-child i {
+    color: #4c742b;
+}
+
+.vd-finished-count {
+    align-items: center;
+    background: var(--vd-surface-subtle);
+    border: 1px solid var(--vd-border);
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: var(--vd-text-xs);
+    height: 26px;
+    justify-content: center;
+    min-width: 26px;
+    padding-inline: 7px;
+}
+
+.vd-finished-chevron {
+    color: var(--vd-gold-dark);
+    transition: transform 0.2s ease;
+}
+
+.vd-finished-today[open] .vd-finished-chevron {
+    transform: rotate(180deg);
+}
+
+.vd-finished-list {
+    border-top: 1px solid #eee3d1;
+}
+
+.vd-finished-row {
+    align-items: center;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) auto minmax(130px, auto);
+    padding: 13px 2px;
+}
+
+.vd-finished-row + .vd-finished-row {
+    border-top: 1px solid #eee3d1;
+}
+
+.vd-finished-row > div:first-child {
+    display: grid;
+    gap: 2px;
+}
+
+.vd-finished-row > div:first-child strong {
+    font-size: var(--vd-text-md);
+}
+
+.vd-finished-row > div:first-child span {
+    color: var(--vd-text-muted);
+    font-size: var(--vd-text-sm);
+}
+
+.vd-finished-action {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 767px) {
+    .vd-patient-toast,
+    .vd-patient-toast.show {
+        left: 16px;
+        max-width: none;
+        min-width: 0;
+        right: 16px;
+        top: 72px;
+        transform: translateY(0);
+        width: auto;
+    }
+
+    .vd-dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vd-queue-action-cell {
+        min-width: 190px;
+    }
+
+    .vd-queue-action-group {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .vd-finished-row {
+        align-items: start;
+        grid-template-columns: 1fr auto;
+    }
+
+    .vd-finished-action {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+    .vd-status-filter-wrap,
+    .vd-filter-bar {
+        padding-inline: 16px;
+    }
+
+    .vd-status-filter-toggle {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vd-status-more-select {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .vd-filter-group {
+        min-width: min(100%, 160px);
+    }
+
+}
+
+/* Admin Today's Queue only: respond to content width, including the sidebar. */
+.vd-postponement-modal .modal-dialog { max-width: 640px; }
+.vd-postponement-modal .vd-postponement-patient { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.vd-postponement-modal .vd-postponement-next { margin: 22px 0 14px; }
+.vd-postponement-modal .vd-postponement-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vd-postponement-modal .vd-postponement-options label {
+    display: flex; align-items: center; gap: 8px; padding: 12px 14px;
+    border: 1px solid var(--vd-border, #dfccaa); border-radius: 8px; cursor: pointer; min-height: 44px;
+}
+.vd-postponement-modal .vd-postponement-options label:has(input:checked) { background: #f6eedc; border-color: #85631b; }
+.vd-postponement-modal input[type=radio] { accent-color: #85631b; }
+.vd-postponement-modal .vd-postponement-schedules { display: grid; gap: 8px; max-height: 280px; overflow-y: auto; padding: 3px; }
+.vd-postponement-modal .vd-postponement-schedule {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px;
+    text-align: left; padding: 12px 14px; border: 1px solid var(--vd-border, #dfccaa);
+    border-radius: 8px; background: #fffdf9; color: #40362a; font: inherit; font-size: 14px;
+}
+.vd-postponement-modal .vd-postponement-schedule > span:not(.vd-postponement-slots) { grid-column: 1 / -1; font-size: 12px; color: #746a5e; overflow-wrap: anywhere; }
+.vd-postponement-modal .vd-postponement-slots { grid-column: 2; grid-row: 1; font-size: 12px; color: #577230; }
+.vd-postponement-modal .vd-postponement-schedule[aria-pressed=true] { background: #f6eedc; border-color: #85631b; box-shadow: inset 3px 0 #85631b; }
+.vd-postponement-modal .vd-postponement-schedule:disabled { background: #f1efeb; color: #81796e; cursor: not-allowed; }
+.vd-postponement-modal .vd-postponement-schedule:disabled .vd-postponement-slots { color: #81796e; }
+.vd-postponement-modal :is(button,input,textarea):focus-visible { outline: 2px solid #85631b; outline-offset: 2px; }
+.vd-postponement-modal [hidden] { display: none !important; }
+.vd-postponement-modal .vd-action-modal-error { margin-top: 16px; }
+@media(max-width: 420px) {
+    .vd-postponement-modal .modal-footer { flex-wrap: wrap; }
+    .vd-postponement-modal .modal-footer .btn { flex: 1; }
+    .vd-postponement-modal .vd-postponement-schedule { grid-template-columns: minmax(0,1fr); }
+    .vd-postponement-modal .vd-postponement-slots { grid-column: 1; grid-row: 3; }
+}
+.vd-admin-queue { container: admin-queue / inline-size; }
+.vd-admin-queue-inline-indicator { display: none; }
+.vd-admin-queue .vd-admin-queue-table { min-width: 0; table-layout: fixed; }
+.vd-admin-queue .vd-admin-queue-table :is(th, td) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-inline: 12px;
+}
+.vd-admin-queue .vd-admin-queue-table th:nth-child(1) { width: 7%; }
+.vd-admin-queue .vd-admin-queue-table th:nth-child(2) { width: 23%; }
+.vd-admin-queue .vd-admin-queue-table th:nth-child(3) { width: 23%; }
+.vd-admin-queue .vd-admin-queue-table th:nth-child(4) { width: 20%; }
+.vd-admin-queue .vd-admin-queue-table th:nth-child(5) { width: 27%; }
+.vd-admin-queue .vd-admin-queue-table :is(th, td):last-child {
+    position: static;
+    box-shadow: none;
+}
+.vd-admin-queue .vd-admin-queue-table :is(.vd-appt-name, .vd-appt-meta) {
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: visible;
+    text-overflow: clip;
+}
+.vd-admin-queue .vd-queue-action-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.vd-admin-queue .vd-queue-action-group .btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    gap: 6px;
+    font-size: 12px;
+    letter-spacing: .03em;
+    white-space: normal;
+}
+.vd-dash-body .vd-admin-queue .vd-admin-queue-details {
+    border: 1px solid var(--vd-border, #dfccaa);
+    background: transparent;
+    color: var(--vd-text, #40362a);
+}
+.vd-admin-queue .vd-admin-queue-details:hover { background: #f4eee3; }
+.vd-admin-queue .vd-admin-queue-postpone {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #805617;
+}
+.vd-admin-queue .vd-admin-queue-postpone:hover { background: #fff3dc; color: #66420d; }
+.vd-admin-queue .vd-queue-action-group .btn:focus-visible {
+    outline: 2px solid var(--vd-gold-dark, #85631b);
+    outline-offset: 3px;
+}
+@container admin-queue (max-width: 1000px) {
+    .vd-admin-queue .vd-admin-queue-table,
+    .vd-admin-queue .vd-admin-queue-table tbody { display: block; width: 100%; }
+    /* Retain semantic headings for assistive technology. */
+    .vd-admin-queue .vd-admin-queue-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .vd-admin-queue .vd-admin-queue-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, .65fr);
+        grid-template-areas: 'patient state' 'visit actions';
+        gap: 10px 32px;
+        padding: 20px 16px;
+        border-bottom: 1px solid var(--vd-border, #dfccaa);
+    }
+    .vd-admin-queue .vd-admin-queue-table.vd-responsive-table tbody td {
+        /* Generic mobile tables force table-cell; override only this queue.
+           Pagination's .vd-page-hidden remains untouched. */
+        display: block !important;
+        width: auto !important;
+        padding: 6px 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+    }
+    .vd-admin-queue .vd-admin-queue-table.vd-responsive-table tbody tr:hover td { background: transparent; }
+    .vd-admin-queue .vd-admin-queue-table.vd-responsive-table tbody td:first-child { display: none !important; }
+    .vd-admin-queue .vd-admin-queue-table td:nth-child(2) { grid-area: patient; }
+    .vd-admin-queue .vd-admin-queue-table td:nth-child(3) { grid-area: visit; }
+    .vd-admin-queue .vd-admin-queue-table td:nth-child(4) { grid-area: state; }
+    .vd-admin-queue .vd-admin-queue-table td:nth-child(5) { grid-area: actions; }
+    .vd-admin-queue .vd-admin-queue-identity { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .vd-admin-queue .vd-admin-queue-inline-indicator { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .vd-admin-queue .vd-admin-queue-table tbody tr.vd-queue-row-current { border-left: 3px solid #365c68; }
+    .vd-admin-queue .vd-admin-queue-table tbody tr.vd-queue-row-next { border-left: 3px solid var(--vd-gold-dark, #85631b); }
+    .vd-admin-queue .vd-admin-queue-table td:nth-child(3)::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 5px;
+        color: var(--vd-text-muted, #746a5e);
+        font-size: 11px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+    .vd-admin-queue .vd-admin-queue-table .vd-queue-action-cell { padding-top: 6px; }
+    .vd-admin-queue .vd-queue-action-group { grid-template-columns: minmax(0, 1fr); max-width: 300px; }
+    .vd-admin-queue .vd-admin-queue-postpone { justify-self: stretch; }
+    .vd-admin-queue .vd-table-pagination { flex-wrap: wrap; }
+}
+@container admin-queue (max-width: 560px) {
+    .vd-admin-queue .vd-admin-queue-table tbody tr {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'patient' 'visit' 'state' 'actions';
+        gap: 6px;
+        padding-inline: 12px;
+    }
+    .vd-admin-queue .vd-queue-action-group { max-width: none; }
+}
+@container admin-queue (max-width: 400px) {
+    .vd-admin-queue .vd-queue-action-group { grid-template-columns: minmax(0, 1fr); }
+    .vd-admin-queue .vd-admin-queue-postpone { justify-self: stretch; }
+    .vd-admin-queue .vd-table-pagination-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+}

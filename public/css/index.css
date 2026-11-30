@@ -1,0 +1,720 @@
+/* ============================================================
+   index.css — Landing page (index.php) specific styles
+   Uses the site-wide gold/cream tokens defined in styles.css:
+   --gold #b5924c · --gold-light #d4b483 · --gold-pale #f5efe4
+   --dark #1a1612 · --mid #4a3f30 · --border #d9c9a8
+   --white-bg #fffdf9 · --bg #e8e0d4
+   ============================================================ */
+
+/* ── Shared section eyebrow (small tracked label above a heading) ── */
+.vd-eyebrow {
+    font-family: "Jost", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+/* ── Section heading gets the display serif treatment here ── */
+.vd-section-heading {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+}
+
+.vd-section-intro {
+    max-width: 620px;
+    margin: 0.5rem auto 0;
+    color: var(--mid);
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+/* ── Hero ── */
+.vd-hero {
+    min-height: auto;
+    min-height: 95vh;
+    padding: 7.5rem 0 11rem;
+    position: relative;
+    overflow: hidden;
+    background-image:
+        linear-gradient(
+            rgba(181, 146, 76, 0.08) 70%,
+            rgba(255, 253, 249, 0.8) 100%
+        ),
+        url("../assets/herov3.jpg");
+    background-size: cover;
+    background-position: left 20%;
+}
+
+.vd-hero-brand {
+    display: block;
+    font-family: "Jost", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    color: #604512;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+.vd-hero-eyebrow {
+    font-family: "Jost", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+}
+
+.vd-hero-title {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 1.1rem;
+}
+
+.vd-hero-sub {
+    max-width: 480px;
+    margin: 0 0 1.75rem;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.vd-hero-copy {
+    max-width: 560px;
+    margin: 0;
+    padding: 1rem 0 1.5rem;
+    text-align: left;
+}
+
+/* ── Navbar wordmark (scaled-down version of the auth-page logo) ── */
+.vd-navbar-brand-wrap {
+    line-height: 1.1;
+}
+.vd-navbar-brand-wrap .vd-logo-name {
+    font-size: 9px;
+}
+.vd-navbar-brand-wrap .vd-logo-ventura {
+    font-size: 22px;
+}
+.vd-navbar-brand-wrap .vd-logo-ventura .vd-cross {
+    font-size: 12px;
+    padding: 1px 4px;
+}
+.vd-navbar-logo-img {
+    height: 38px;
+    width: auto;
+    display: block;
+}
+
+/* ── Signature element: smile-curve divider between sections ── */
+.vd-arc-divider {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.vd-arc-divider svg {
+    display: block;
+    width: 100%;
+    height: 70px;
+}
+
+.vd-arc-fill-white {
+    fill: var(--white-bg);
+}
+
+/* ── Services ── */
+.vd-services-section {
+    background:
+        linear-gradient(135deg, rgba(245, 239, 228, 0.58), transparent 38%),
+        var(--white-bg);
+}
+
+.vd-services-heading {
+    max-width: 720px;
+    margin-bottom: 3rem;
+}
+
+.vd-services-heading .vd-section-heading {
+    color: var(--dark);
+    font-size: clamp(2.25rem, 4.5vw, 3.65rem);
+    line-height: 1.02;
+    margin: 0.55rem 0 1rem;
+}
+
+.vd-services-heading p {
+    color: var(--mid);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 660px;
+}
+
+.vd-service-explorer {
+    border-block: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: minmax(220px, 0.72fr) minmax(0, 2fr);
+}
+
+.vd-service-category-nav {
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.5rem 2rem 0;
+}
+
+.vd-service-nav-label,
+.vd-service-category-order {
+    color: var(--gold);
+    font-family: "Jost", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.vd-service-nav-label {
+    margin: 0 0 1.25rem 1rem;
+}
+
+.vd-service-category-tab {
+    align-items: center;
+    border-left: 2px solid transparent;
+    color: var(--mid);
+    display: flex;
+    font-family: "Jost", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    gap: 1rem;
+    justify-content: space-between;
+    line-height: 1.35;
+    min-height: 54px;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.vd-service-category-tab:hover,
+.vd-service-category-tab:focus-visible {
+    background: rgba(245, 239, 228, 0.68);
+    color: var(--dark);
+}
+
+.vd-service-category-tab.is-active {
+    background: var(--gold-pale);
+    border-left-color: var(--gold);
+    color: var(--dark);
+}
+
+.vd-service-category-count {
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.vd-service-panels,
+.vd-service-category,
+.vd-service-category-body {
+    min-width: 0;
+}
+
+.vd-service-category {
+    scroll-margin-top: 88px;
+}
+
+.vd-service-category[hidden] {
+    display: none;
+}
+
+.vd-service-category-summary {
+    display: none;
+}
+
+.vd-service-category-header {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.15fr);
+    min-height: 310px;
+}
+
+.vd-service-category-media {
+    background: var(--gold-pale);
+    min-height: 100%;
+    overflow: hidden;
+}
+
+.vd-service-category-media img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    width: 100%;
+}
+
+.vd-service-category:not([hidden]) .vd-service-category-media img {
+    transform: scale(1.015);
+}
+
+.vd-service-image-placeholder {
+    align-items: center;
+    color: var(--mid);
+    display: flex;
+    flex-direction: column;
+    font-size: 0.72rem;
+    height: 100%;
+    justify-content: center;
+    letter-spacing: 0.12em;
+    min-height: 260px;
+    text-transform: uppercase;
+}
+
+.vd-service-image-placeholder i {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.vd-service-category-copy {
+    align-self: center;
+    padding: 2.5rem clamp(1.75rem, 4vw, 4rem);
+}
+
+.vd-service-category-title {
+    color: var(--dark);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2rem, 3.3vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.05;
+    margin: 0.6rem 0 0.85rem;
+}
+
+.vd-service-category-desc {
+    color: var(--mid);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.vd-service-category-note {
+    align-items: flex-start;
+    border-top: 1px solid rgba(217, 201, 168, 0.78);
+    color: var(--mid);
+    display: flex;
+    font-size: 0.76rem;
+    gap: 0.5rem;
+    line-height: 1.5;
+    margin: 1.35rem 0 0;
+    padding-top: 1rem;
+}
+
+.vd-service-category-note i {
+    color: var(--gold);
+    margin-top: 0.15rem;
+}
+
+.vd-service-list {
+    border-top: 1px solid var(--border);
+}
+
+.vd-service-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.vd-service-item:last-child {
+    border-bottom: 0;
+}
+
+.vd-service-item summary {
+    align-items: center;
+    cursor: pointer;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+    list-style: none;
+    min-height: 82px;
+    padding: 1rem clamp(1.25rem, 3.5vw, 3rem);
+}
+
+.vd-service-item summary::-webkit-details-marker,
+.vd-service-category-summary::-webkit-details-marker {
+    display: none;
+}
+
+.vd-service-item summary:hover {
+    background: rgba(245, 239, 228, 0.54);
+}
+
+.vd-service-item summary:focus-visible {
+    outline-offset: -4px;
+}
+
+.vd-service-number {
+    color: var(--gold);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.05rem;
+}
+
+.vd-service-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.vd-service-name {
+    color: var(--dark);
+    font-family: "Jost", sans-serif;
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.vd-service-identity > span {
+    color: var(--mid);
+    font-size: 0.75rem;
+}
+
+.vd-service-item summary > i {
+    color: var(--gold);
+    font-size: 0.78rem;
+    justify-self: end;
+    transition: transform 220ms ease;
+}
+
+.vd-service-item[open] summary > i {
+    transform: rotate(45deg);
+}
+
+.vd-service-detail {
+    animation: vd-service-detail-in 220ms ease both;
+    color: var(--mid);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    padding: 0 3rem 1.35rem calc(clamp(1.25rem, 3.5vw, 3rem) + 3rem);
+}
+
+.vd-service-detail p {
+    margin: 0;
+    max-width: 680px;
+}
+
+.vd-services-empty {
+    border-block: 1px solid var(--border);
+    color: var(--mid);
+    padding: 2rem 0;
+}
+
+.vd-services-cta {
+    align-items: center;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+}
+
+.vd-services-cta h3 {
+    color: var(--dark);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.vd-services-cta p {
+    color: var(--mid);
+    margin: 0;
+}
+
+.vd-services-cta .btn {
+    flex: 0 0 auto;
+}
+
+@keyframes vd-service-detail-in {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── About pillars ── */
+.vd-pillar {
+    border-top: 1px solid var(--border);
+    padding: 26px 18px 12px;
+}
+
+.vd-pillar-icon {
+    height: auto;
+    margin: 0 auto 12px;
+    color: var(--gold);
+    font-size: 20px;
+    width: auto;
+}
+
+.vd-pillar-title {
+    font-family: "Jost", sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.vd-pillar-desc {
+    font-size: 0.86rem;
+    color: var(--mid);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ── Clinic card icon badge (replaces a photo) ── */
+.vd-clinic-icon-badge {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.vd-clinic-card-index:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.vd-clinic-directions {
+    margin-top: 1rem;
+    min-height: 42px;
+}
+
+/* Terms and conditions */
+.vd-footer a.vd-footer-link,
+.vd-footer a.vd-footer-link:link,
+.vd-footer a.vd-footer-link:visited {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.5rem 0;
+    border: 0;
+    background: transparent;
+    color: #5a4325 !important;
+    text-decoration: none !important;
+    font-family: "Jost", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.vd-footer a.vd-footer-link:hover,
+.vd-footer a.vd-footer-link:focus,
+.vd-footer a.vd-footer-link:focus-visible,
+.vd-footer a.vd-footer-link:active {
+    color: #3e2d18 !important;
+    text-decoration: none !important;
+    opacity: 0.85;
+}
+
+.vd-footer a.vd-footer-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* ── Mobile tweaks ── */
+@media (max-width: 991px) {
+    .vd-hero {
+        min-height: 70vh;
+        padding: 4.5rem 0 6rem;
+        text-align: center;
+        background-position: left 15%;
+        background-image:
+            linear-gradient(
+                rgba(244, 231, 199, 0.8) 0%,
+                rgba(244, 231, 199, 0.72) 72%,
+                rgba(255, 253, 249, 0.92) 100%
+            ),
+            url("../assets/herov3.jpg");
+    }
+    .vd-hero-sub {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .vd-hero-copy {
+        margin: 0 auto;
+        max-width: 90%;
+        padding: 1.4rem 0;
+    }
+    .vd-service-explorer {
+        grid-template-columns: minmax(190px, 0.62fr) minmax(0, 2fr);
+    }
+
+    .vd-service-category-nav {
+        padding-right: 1rem;
+    }
+
+    .vd-service-category-header {
+        grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.15fr);
+    }
+
+    .vd-service-category-copy {
+        padding-inline: 1.75rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .vd-services-heading {
+        margin-bottom: 2rem;
+    }
+
+    .vd-services-heading .vd-section-heading {
+        font-size: clamp(2.1rem, 10vw, 3rem);
+    }
+
+    .vd-service-explorer {
+        display: block;
+    }
+
+    .vd-service-category-nav {
+        display: none;
+    }
+
+    .vd-service-category {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .vd-service-category:last-child {
+        border-bottom: 0;
+    }
+
+    .vd-service-category-summary {
+        align-items: center;
+        cursor: pointer;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        list-style: none;
+        min-height: 70px;
+        padding: 1rem 0;
+    }
+
+    .vd-service-category-summary > span:first-child {
+        align-items: baseline;
+        display: flex;
+        gap: 0.8rem;
+        min-width: 0;
+    }
+
+    .vd-service-category-summary strong {
+        color: var(--dark);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    .vd-service-summary-meta {
+        align-items: center;
+        color: var(--mid);
+        display: flex;
+        flex: 0 0 auto;
+        font-size: 0.68rem;
+        gap: 0.5rem;
+    }
+
+    .vd-service-summary-meta i {
+        color: var(--gold);
+        transition: transform 220ms ease;
+    }
+
+    .vd-service-category[open] .vd-service-summary-meta i {
+        transform: rotate(180deg);
+    }
+
+    .vd-service-category-body {
+        animation: vd-service-detail-in 240ms ease both;
+        border-top: 1px solid var(--border);
+    }
+
+    .vd-service-category-header {
+        display: block;
+        min-height: 0;
+    }
+
+    .vd-service-category-media {
+        aspect-ratio: 16 / 8;
+        min-height: 0;
+    }
+
+    .vd-service-category-copy {
+        padding: 1.5rem 1rem 1.75rem;
+    }
+
+    .vd-service-category-title {
+        font-size: 2.15rem;
+    }
+
+    .vd-service-item summary {
+        grid-template-columns: 1.75rem minmax(0, 1fr) 1.25rem;
+        min-height: 76px;
+        padding-inline: 1rem;
+    }
+
+    .vd-service-detail {
+        padding: 0 1rem 1.25rem 3.75rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .vd-hero-title {
+        font-size: 1.9rem;
+    }
+
+    .vd-service-summary-meta {
+        font-size: 0;
+    }
+
+    .vd-service-summary-meta i {
+        font-size: 0.72rem;
+    }
+
+    .vd-services-cta {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .vd-services-cta .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vd-service-category-media img,
+    .vd-service-item summary > i,
+    .vd-service-summary-meta i {
+        transition: none;
+    }
+
+    .vd-service-category-body,
+    .vd-service-detail {
+        animation: none;
+    }
+}
