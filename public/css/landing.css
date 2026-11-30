@@ -109,13 +109,14 @@
 
 /* Hero */
 .vd-landing-hero {
-    display: grid; min-height: clamp(620px,calc(100svh - 78px),760px);
-    grid-template-columns: minmax(0,1.02fr) minmax(440px,.98fr);
-    background: var(--landing-gold);
+    display: grid; min-height: clamp(620px,calc(100svh - 78px),820px);
+    grid-template-columns: 1fr;
+    background: var(--landing-ink);
 }
-.vd-landing-hero-media { position: relative; min-height: 620px; margin: 0; overflow: hidden; background: #d9d1c5; }
+.vd-landing-hero-media { position: relative; grid-area: 1/1; min-height: 0; margin: 0; overflow: hidden; background: #d9d1c5; }
 .vd-landing-hero-media::after {
-    position: absolute; inset: 0; background: linear-gradient(90deg,transparent 68%,rgba(185,149,79,.42));
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(12,9,6,.84) 0%, rgba(12,9,6,.64) 36%, rgba(12,9,6,.2) 62%, transparent 100%);
     content: ""; pointer-events: none;
 }
 .vd-landing-hero-media img {
@@ -123,9 +124,9 @@
     animation: vdLandingImageIn 1100ms cubic-bezier(.2,.7,.2,1) both;
 }
 .vd-landing-hero-panel {
-    position: relative; display: flex; min-width: 0; align-items: center; overflow: hidden;
+    position: relative; grid-area: 1/1; display: flex; min-width: 0; align-items: center; overflow: hidden;
     padding: clamp(3rem,5vw,5rem) clamp(2.5rem,6vw,7rem);
-    background: linear-gradient(145deg,rgba(255,255,255,.08),transparent 42%),var(--landing-gold);
+    background: transparent;
 }
 .vd-landing-hero-copy {
     position: relative; z-index: 2; max-width: 700px;
@@ -155,7 +156,7 @@
 .vd-landing-hero-link span { transition: transform 180ms ease; }
 .vd-landing-hero-link:hover, .vd-landing-hero-link:focus-visible { border-color: var(--landing-ink); color: var(--landing-ink); }
 .vd-landing-hero-link:hover span, .vd-landing-hero-link:focus-visible span { transform: translateY(3px); }
-.vd-landing-hero-orbit { position: absolute; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; pointer-events: none; }
+.vd-landing-hero-orbit { position: absolute; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; pointer-events: none; }
 .vd-landing-hero-orbit--one { top: -13rem; right: -11rem; width: 31rem; height: 31rem; }
 .vd-landing-hero-orbit--two { right: 10%; bottom: -11rem; width: 21rem; height: 21rem; }
 
@@ -276,16 +277,20 @@
 .vd-landing-clinic > a { color: var(--landing-ink); font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 
 /* Contact and footer */
-.vd-landing-contact { background: var(--landing-gold); }
+.vd-landing-contact { background: #16120e; color: #fffaf0; }
 .vd-landing-contact-grid {
     display: grid; grid-template-columns: minmax(0,1fr) minmax(320px,.75fr); gap: clamp(3rem,10vw,10rem); align-items: end;
 }
 .vd-landing-contact-copy { max-width: 700px; }
 .vd-landing-contact address { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; margin-top: 2rem; font-style: normal; }
-.vd-landing-contact address a { color: var(--landing-ink); }
+.vd-landing-contact address a { color: #e8c97f; }
+.vd-landing-contact .vd-landing-section-intro > p:last-child,
+.vd-landing-contact .vd-landing-contact-copy > p { color: #c8bfb0; }
+.vd-landing-contact .vd-landing-button--line { border-color: rgba(255,255,255,.42); color: rgba(255,255,255,.88); }
+.vd-landing-contact .vd-landing-button--line:hover, .vd-landing-contact .vd-landing-button--line:focus-visible { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
 .vd-landing-contact-action {
     display: flex; flex-direction: column; align-items: stretch; gap: .75rem; padding-left: clamp(0rem,5vw,4rem);
-    border-left: 1px solid rgba(24,20,15,.28);
+    border-left: 1px solid rgba(255,255,255,.18);
 }
 .vd-landing-contact-action > p { margin-bottom: .5rem; font-family: "Cormorant Garamond",Georgia,serif; font-size: 1.65rem; }
 .vd-landing-footer { padding-block: 3rem; background: #120f0c; color: #d9cfc0; }
@@ -303,7 +308,7 @@
 @keyframes vdLandingCopyIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 1199px) {
-    .vd-landing-hero { grid-template-columns: minmax(0,.95fr) minmax(410px,1.05fr); }
+    .vd-landing-hero { grid-template-columns: 1fr; }
     .vd-landing-hero-panel { padding-inline: clamp(2.4rem,5vw,4.5rem); }
     .vd-landing-hero h1 { font-size: clamp(3rem,5.7vw,4.7rem); }
 }
@@ -408,7 +413,7 @@
     .vd-landing-about-grid, .vd-landing-contact-grid, .vd-landing-section-intro--wide { grid-template-columns: 1fr; gap: 2.5rem; }
     .vd-landing-clinic { grid-template-columns: 42px 1fr; padding: 1.5rem 0; }
     .vd-landing-clinic > a { grid-column: 2; justify-self: start; }
-    .vd-landing-contact-action { padding: 2rem 0 0; border-top: 1px solid rgba(24,20,15,.28); border-left: 0; }
+    .vd-landing-contact-action { padding: 2rem 0 0; border-top: 1px solid rgba(255,255,255,.18); border-left: 0; }
     .vd-landing-footer-grid { grid-template-columns: 1fr; align-items: start; }
     .vd-landing-footer nav { flex-direction: column; justify-content: flex-start; }
 }
@@ -419,6 +424,20 @@
         object-position: center top;
     }
 }
+/* Desktop hero — white text on the dark-scrim full-bleed photo */
+@media (min-width: 992px) {
+    .vd-landing-hero-copy { max-width: 560px; }
+    .vd-landing-hero .vd-landing-system-tag { color: rgba(255,255,255,.68); }
+    .vd-landing-hero .vd-landing-kicker { color: #e8c97f; }
+    .vd-landing-hero h1 { color: #fff; }
+    .vd-landing-hero-summary { color: rgba(255,255,255,.8); }
+    .vd-landing-hero-link { color: rgba(255,255,255,.88); border-color: rgba(255,255,255,.42); }
+    .vd-landing-hero-link:hover, .vd-landing-hero-link:focus-visible { color: #fff; border-color: #fff; }
+    /* Gold CTA button stands out on dark overlay */
+    .vd-landing-hero .vd-landing-button--dark { background: var(--landing-gold); color: var(--landing-ink); border-color: transparent; }
+    .vd-landing-hero .vd-landing-button--dark:hover, .vd-landing-hero .vd-landing-button--dark:focus-visible { background: #fff; color: var(--landing-ink); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .vd-landing-page *, .vd-landing-page *::before, .vd-landing-page *::after {
         scroll-behavior: auto; animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms;
