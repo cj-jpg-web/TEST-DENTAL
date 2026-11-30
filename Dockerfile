@@ -1,10 +1,16 @@
 FROM php:8.2-apache
 
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    unzip \
+    libzip-dev \
+ && rm -rf /var/lib/apt/lists/*
+
 # Enable Apache modules needed by the app
 RUN a2enmod rewrite headers
 
 # Install PHP extensions
-RUN docker-php-ext-install pdo pdo_mysql
+RUN docker-php-ext-install pdo pdo_mysql zip
 
 # Set document root to /var/www/html (project root)
 ENV APACHE_DOCUMENT_ROOT /var/www/html
@@ -19,6 +25,7 @@ COPY . /var/www/html/
 
 # Install Composer dependencies
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+ENV COMPOSER_ALLOW_SUPERUSER=1
 RUN composer install --no-dev --optimize-autoloader --no-interaction --working-dir=/var/www/html
 
 # Fix permissions
