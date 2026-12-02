@@ -26,6 +26,17 @@
     --terracotta-pale: #f4e9e6;
     --dusty-blue: #5c7c93;
     --dusty-blue-pale: #e9eef2;
+
+    /* Shared scales — new work should use these instead of ad-hoc values. */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+    --text-xs: 0.75rem;
+    --text-sm: 0.8125rem;
+    --text-base: 0.9375rem;
+    --text-lg: 1.125rem;
+    --tap-target: 44px;
 }
 
 html {

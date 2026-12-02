@@ -1,12 +1,12 @@
 /* Landing page only. This file is loaded exclusively by index.php and is
    never included by dashboard, authentication, or printable UI. */
 .vd-landing-page {
-    --landing-gold: #b9954f;
-    --landing-gold-deep: #80611f;
-    --landing-ink: #18140f;
-    --landing-brown: #4b3b29;
-    --landing-cream: #f5efe3;
-    --landing-paper: #fffdf9;
+    --landing-gold: var(--gold-brand, #b5924c);
+    --landing-gold-deep: var(--gold, #80611f);
+    --landing-ink: var(--dark, #1a1612);
+    --landing-brown: var(--mid, #4a3f30);
+    --landing-cream: var(--gold-pale, #f5efe4);
+    --landing-paper: var(--white-bg, #fffdf9);
     --landing-line: rgba(75, 59, 41, 0.22);
     margin: 0;
     background: var(--landing-paper);
