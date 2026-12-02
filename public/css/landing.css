@@ -419,7 +419,7 @@
 }
 @media (max-width: 520px) {
     .vd-landing-hero-media { background: var(--landing-gold); }
-    .vd-landing-hero-media img { object-position: 50% 18%; }
+    .vd-landing-hero-media img { object-position: 72% 20%; }
 }
 /* Desktop hero — white text on the dark-scrim full-bleed photo */
 @media (min-width: 992px) {
