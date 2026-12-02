@@ -445,6 +445,35 @@
     .vd-landing-hero .vd-landing-button--dark:hover, .vd-landing-hero .vd-landing-button--dark:focus-visible { background: #fff; color: var(--landing-ink); }
 }
 
+/* Tablet and phone hero — clean photo on top, dark text panel below */
+@media (max-width: 991px) {
+    .vd-landing-hero { display: flex; flex-direction: column; min-height: 0; background: var(--landing-ink); }
+    .vd-landing-hero-media { flex: none; height: clamp(320px,50svh,500px); background: #2a231b; }
+    .vd-landing-hero-media::after {
+        background: linear-gradient(180deg,rgba(26,22,18,0) 50%,rgba(26,22,18,.72) 84%,var(--landing-ink) 100%);
+    }
+    .vd-landing-hero-media img { object-position: 70% 22%; }
+    .vd-landing-hero-panel {
+        z-index: 2; align-items: flex-start; margin-top: -3rem; background: none;
+        padding: 0 max(1.5rem,calc((100vw - 720px)/2)) 3rem;
+    }
+    .vd-landing-hero-copy { max-width: none; color: #fff; }
+    .vd-landing-hero .vd-landing-system-tag { color: rgba(255,255,255,.72); }
+    .vd-landing-hero .vd-landing-kicker { color: #e8c97f; }
+    .vd-landing-hero h1 { color: #fff; font-size: clamp(2.5rem,9.5vw,3.8rem); line-height: 1.04; }
+    .vd-landing-hero-summary { color: rgba(255,255,255,.84); }
+    .vd-landing-hero-link { color: rgba(255,255,255,.9); border-color: rgba(255,255,255,.45); }
+    .vd-landing-hero-link:hover, .vd-landing-hero-link:focus-visible { color: #fff; border-color: #fff; }
+    .vd-landing-hero .vd-landing-button--dark,
+    .vd-landing-hero-actions .vd-landing-button--dark { background: var(--landing-gold); color: var(--landing-ink); border-color: transparent; }
+    .vd-landing-hero .vd-landing-button--dark:hover, .vd-landing-hero .vd-landing-button--dark:focus-visible,
+    .vd-landing-hero-actions .vd-landing-button--dark:hover, .vd-landing-hero-actions .vd-landing-button--dark:focus-visible { background: #fff; color: var(--landing-ink); }
+}
+@media (max-width: 520px) {
+    .vd-landing-hero-media { background: #2a231b; height: clamp(300px,46svh,420px); }
+    .vd-landing-hero-media img { object-position: 72% 18%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .vd-landing-page *, .vd-landing-page *::before, .vd-landing-page *::after {
         scroll-behavior: auto; animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms;
