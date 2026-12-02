@@ -107,8 +107,17 @@ if (!preg_match('/^(?:landing_hero_default\.jpg|hero_image_[a-f0-9]{32}\.(?:jpg|
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. Aprille Ventura Clinica Dental</title>
+  <meta name="description" content="Book dental appointments online at Dr. Aprille Ventura Clinica Dental in Alcala and Tuguegarao, Cagayan. Cleanings, fillings, root canals, crowns, braces and more.">
+  <meta name="theme-color" content="#80611f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dr. Aprille Ventura Clinica Dental">
+  <meta property="og:description" content="Online appointments and patient records for the clinic's Alcala and Tuguegarao branches.">
+  <meta property="og:image" content="public/assets/<?= htmlspecialchars($heroImage) ?>">
+  <link rel="preload" as="image" href="public/assets/<?= htmlspecialchars($heroImage) ?>" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="public/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="public/css/styles.css?v=<?= filemtime(__DIR__ . '/public/css/styles.css') ?>">
   <link rel="stylesheet" href="public/css/landing.css?v=<?= filemtime(__DIR__ . '/public/css/landing.css') ?>">
   <link rel="stylesheet" href="public/css/loading.css">
