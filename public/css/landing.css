@@ -160,6 +160,19 @@
 .vd-landing-hero-orbit--one { top: -13rem; right: -11rem; width: 31rem; height: 31rem; }
 .vd-landing-hero-orbit--two { right: 10%; bottom: -11rem; width: 21rem; height: 21rem; }
 
+/* Facts strip */
+.vd-landing-facts { background: var(--landing-ink); color: #fffaf0; }
+.vd-landing-facts ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 auto; padding-block: 1.6rem; list-style: none; }
+.vd-landing-facts li { display: flex; align-items: baseline; justify-content: center; gap: .85rem; padding: .4rem 1rem; }
+.vd-landing-facts li + li { border-left: 1px solid rgba(255,255,255,.16); }
+.vd-landing-facts strong { color: #e8c97f; font-family: "Cormorant Garamond",Georgia,serif; font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 500; line-height: 1; }
+.vd-landing-facts span { color: #d9cfc0; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 767px) {
+    .vd-landing-facts ul { grid-template-columns: 1fr; padding-block: 1rem; }
+    .vd-landing-facts li { justify-content: flex-start; padding: .65rem 0; }
+    .vd-landing-facts li + li { border-top: 1px solid rgba(255,255,255,.16); border-left: 0; }
+}
+
 /* Shared editorial sections */
 .vd-landing-process, .vd-services-section, .vd-landing-about, .vd-landing-clinics, .vd-landing-contact {
     padding-block: clamp(5rem,9vw,9rem);
@@ -173,13 +186,16 @@
 }
 .vd-landing-process { background: var(--landing-paper); }
 .vd-landing-steps, .vd-landing-principles { margin: clamp(3rem,6vw,5.5rem) 0 0; padding: 0; list-style: none; }
-.vd-landing-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid var(--landing-line); }
-.vd-landing-steps li {
-    display: grid; min-height: 220px; grid-template-columns: auto 1fr; gap: 1.25rem;
-    padding: 2rem clamp(1.25rem,3vw,2.5rem) 1rem 0; border-right: 1px solid var(--landing-line);
+.vd-landing-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1.5rem,4vw,3.5rem); counter-reset: step; }
+.vd-landing-steps li { position: relative; display: block; padding-top: 5.25rem; }
+.vd-landing-process .vd-landing-steps li > span {
+    position: absolute; top: 0; left: 0; display: grid; width: 56px; height: 56px; place-items: center;
+    border: 1px solid var(--landing-gold); border-radius: 50%; background: var(--landing-paper);
+    font-family: "Cormorant Garamond",Georgia,serif; font-size: 1.3rem; letter-spacing: 0;
 }
-.vd-landing-steps li + li { padding-left: clamp(1.25rem,3vw,2.5rem); }
-.vd-landing-steps li:last-child { border-right: 0; }
+.vd-landing-steps li:not(:last-child)::after {
+    position: absolute; top: 28px; left: 72px; right: -1rem; height: 1px; background: var(--landing-line); content: "";
+}
 .vd-landing-steps li > span, .vd-landing-principles li > span, .vd-service-number,
 .vd-service-category-order, .vd-landing-clinic-number {
     color: var(--landing-gold-deep); font-size: .72rem; font-weight: 500; letter-spacing: .13em;
@@ -214,34 +230,26 @@
 .vd-service-category { margin: 0; }
 .vd-service-category[hidden] { display: none; }
 .vd-service-category-summary { display: none; }
-.vd-service-category-header {
-    display: grid; grid-template-columns: minmax(260px,.9fr) minmax(300px,1.1fr); min-height: 360px;
-    border-bottom: 1px solid var(--landing-line);
-}
-.vd-service-category-media { min-height: 330px; overflow: hidden; background: #e7ddca; }
-.vd-service-category-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
-.vd-service-category:hover .vd-service-category-media img { transform: scale(1.025); }
-.vd-service-image-placeholder {
-    display: flex; height: 100%; min-height: 330px; align-items: center; justify-content: center;
-    color: #806d4e; font-family: "Cormorant Garamond",Georgia,serif; font-size: 1.5rem;
-}
-.vd-service-category-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem,5vw,4.5rem); }
-.vd-service-category-title { margin: .8rem 0 1rem; font-size: clamp(2.3rem,4vw,4rem); font-weight: 500; line-height: .98; }
+.vd-service-category-header { padding: clamp(1.5rem,4vw,3rem) clamp(1.5rem,4vw,3rem) 0; }
+.vd-service-category-copy { max-width: 640px; }
+.vd-service-category-title { margin: .6rem 0 .9rem; font-size: clamp(2.3rem,4vw,3.6rem); font-weight: 500; line-height: 1; }
 .vd-service-category-desc, .vd-service-category-note, .vd-service-detail p { color: #625542; line-height: 1.7; }
-.vd-service-category-note { margin: 1rem 0 0; font-size: .8rem; }
-.vd-service-list { padding: 0 clamp(1.5rem,4vw,3.5rem); }
-.vd-service-item { border-bottom: 1px solid var(--landing-line); }
-.vd-service-item summary {
-    display: grid; min-height: 94px; grid-template-columns: 44px 1fr auto; align-items: center; gap: 1rem;
-    cursor: pointer; list-style: none;
+.vd-service-category-note { margin: .8rem 0 0; font-size: .85rem; }
+.vd-service-list {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(230px,1fr)); gap: 1.25rem;
+    padding: clamp(1.5rem,3vw,2.5rem) clamp(1.5rem,4vw,3rem) clamp(2rem,4vw,3.5rem);
 }
-.vd-service-item summary::-webkit-details-marker { display: none; }
-.vd-service-identity { display: flex; flex-direction: column; gap: .2rem; }
-.vd-service-name { font-family: "Cormorant Garamond",Georgia,serif; font-size: 1.45rem; font-weight: 600; }
-.vd-service-identity > span:last-child { color: #7c6d58; font-size: .75rem; }
-.vd-service-item-toggle { color: var(--landing-gold-deep); font-size: 1.25rem; transition: transform 200ms ease; }
-.vd-service-item[open] .vd-service-item-toggle { transform: rotate(45deg); }
-.vd-service-detail { padding: 0 2.5rem 1.5rem 44px; }
+.vd-service-item {
+    display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--landing-line);
+    background: var(--landing-paper); transition: transform 260ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms ease;
+}
+.vd-service-item:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(41,31,19,.12); }
+.vd-service-card-media { aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(135deg,#e7ddca,#d6c7a8); }
+.vd-service-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
+.vd-service-item:hover .vd-service-card-media img { transform: scale(1.05); }
+.vd-service-detail { display: flex; flex: 1; flex-direction: column; padding: 1.15rem 1.3rem 1.5rem; }
+.vd-service-name { margin: .35rem 0 .5rem; font-family: "Cormorant Garamond",Georgia,serif; font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
+.vd-service-detail p { margin: 0; font-size: .92rem; }
 .vd-services-empty { padding: 2rem 0; border-block: 1px solid var(--landing-line); }
 .vd-services-cta {
     display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 3.5rem;
@@ -346,8 +354,6 @@
     }
     .vd-landing-hero-context { margin-bottom: 1.35rem; }
     .vd-service-explorer { grid-template-columns: minmax(190px,.5fr) minmax(0,1.5fr); }
-    .vd-service-category-header { grid-template-columns: 1fr; }
-    .vd-service-category-media { min-height: 310px; }
     .vd-landing-about-grid, .vd-landing-contact-grid { gap: 4rem; }
 }
 @media (max-width: 767px) {
@@ -392,8 +398,9 @@
     .vd-landing-hero-link:hover,
     .vd-landing-hero-link:focus-visible { border-color: var(--landing-ink); color: var(--landing-ink); }
     .vd-landing-process, .vd-services-section, .vd-landing-about, .vd-landing-clinics, .vd-landing-contact { padding-block: 4.5rem; }
-    .vd-landing-steps { grid-template-columns: 1fr; }
-    .vd-landing-steps li, .vd-landing-steps li + li { min-height: 0; padding: 1.5rem 0; border-right: 0; border-bottom: 1px solid var(--landing-line); }
+    .vd-landing-steps { grid-template-columns: 1fr; gap: 0; }
+    .vd-landing-steps li { min-height: 0; padding: 0 0 2.25rem 76px; }
+    .vd-landing-steps li:not(:last-child)::after { top: 64px; bottom: 8px; left: 28px; right: auto; width: 1px; height: auto; }
     .vd-service-explorer { display: block; }
     .vd-service-category-nav { display: none; }
     .vd-service-category { border-bottom: 1px solid var(--landing-line); }
@@ -404,12 +411,8 @@
     .vd-service-summary-meta { color: #75664f; font-size: .75rem; }
     .vd-service-summary-chevron { display: inline-block; margin-left: .35rem; transition: transform 180ms ease; }
     .vd-service-category[open] .vd-service-summary-chevron { transform: rotate(180deg); }
-    .vd-service-category-header { display: block; min-height: 0; }
-    .vd-service-category-media, .vd-service-image-placeholder { min-height: 250px; }
-    .vd-service-category-copy { padding: 2rem 0; }
-    .vd-service-list { padding: 0; }
-    .vd-service-item summary { min-height: 84px; grid-template-columns: 34px 1fr auto; }
-    .vd-service-detail { padding-left: 34px; }
+    .vd-service-category-header { padding: 1.5rem 0 0; }
+    .vd-service-list { padding: 1.5rem 0 2rem; }
     .vd-landing-about-grid, .vd-landing-contact-grid, .vd-landing-section-intro--wide { grid-template-columns: 1fr; gap: 2.5rem; }
     .vd-landing-clinic { grid-template-columns: 42px 1fr; padding: 1.5rem 0; }
     .vd-landing-clinic > a { grid-column: 2; justify-self: start; }

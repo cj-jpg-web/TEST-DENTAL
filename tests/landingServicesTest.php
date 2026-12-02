@@ -17,7 +17,7 @@ $expectations = [
     'the service explorer renders' => str_contains($html, 'data-service-explorer'),
     'desktop category tabs render' => str_contains($html, 'role="tablist"') && str_contains($html, 'role="tab"'),
     'mobile category accordions render' => str_contains($html, 'data-service-panel') && str_contains($html, 'vd-service-category-summary'),
-    'service detail disclosures render' => str_contains($html, 'class="vd-service-item"') && str_contains($html, 'View treatment details'),
+    'service cards render with image and description' => str_contains($html, 'class="vd-service-item"') && str_contains($html, 'vd-service-card-media') && str_contains($html, 'vd-service-detail'),
     'the explorer enhancement script loads' => str_contains($html, 'public/js/index-services.js'),
     'the obsolete service grid is absent' => !str_contains($html, 'vd-service-grid'),
 ];

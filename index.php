@@ -193,6 +193,14 @@ if (!preg_match('/^(?:landing_hero_default\.jpg|hero_image_[a-f0-9]{32}\.(?:jpg|
     </div>
   </section>
 
+  <section class="vd-landing-facts" aria-label="Clinic at a glance">
+    <ul class="container">
+      <li><strong><?= count($clinics) ?></strong><span><?= count($clinics) === 1 ? 'Clinic' : 'Clinics' ?> in Cagayan</span></li>
+      <li><strong><?= (int)$activeServiceCount ?></strong><span>Treatments offered</span></li>
+      <li><strong>Online</strong><span>Booking and patient records</span></li>
+    </ul>
+  </section>
+
   <section class="vd-landing-process" aria-labelledby="appointmentProcessTitle" data-landing-reveal>
     <div class="container">
       <header class="vd-landing-section-intro">
@@ -258,15 +266,6 @@ if (!preg_match('/^(?:landing_hero_default\.jpg|hero_image_[a-f0-9]{32}\.(?:jpg|
 
                 <div class="vd-service-category-body">
                   <header class="vd-service-category-header">
-                    <div class="vd-service-category-media">
-                      <?php if ($category['image'] !== ''): ?>
-                        <img src="<?= htmlspecialchars($category['image']) ?>" alt="" loading="lazy" width="1200" height="900">
-                      <?php else: ?>
-                        <span class="vd-service-image-placeholder">
-                          <span>Dental care</span>
-                        </span>
-                      <?php endif; ?>
-                    </div>
                     <div class="vd-service-category-copy">
                       <span class="vd-service-category-order">Category <?= str_pad((string)($categoryIndex + 1), 2, '0', STR_PAD_LEFT) ?></span>
                       <h3 class="vd-service-category-title"><?= htmlspecialchars($category['title']) ?></h3>
@@ -277,19 +276,18 @@ if (!preg_match('/^(?:landing_hero_default\.jpg|hero_image_[a-f0-9]{32}\.(?:jpg|
 
                   <div class="vd-service-list" aria-label="<?= htmlspecialchars($category['title']) ?> services">
                     <?php foreach ($category['services'] as $serviceIndex => $service): ?>
-                      <details class="vd-service-item" id="service-<?= (int)$service['id'] ?>">
-                        <summary>
-                          <span class="vd-service-number"><?= str_pad((string)($serviceIndex + 1), 2, '0', STR_PAD_LEFT) ?></span>
-                          <span class="vd-service-identity">
-                            <strong class="vd-service-name"><?= htmlspecialchars($service['name']) ?></strong>
-                            <span>View treatment details</span>
-                          </span>
-                          <span class="vd-service-item-toggle" aria-hidden="true">+</span>
-                        </summary>
+                      <article class="vd-service-item" id="service-<?= (int)$service['id'] ?>">
+                        <div class="vd-service-card-media">
+                          <?php if ($service['image'] !== ''): ?>
+                            <img src="<?= htmlspecialchars($service['image']) ?>" alt="" loading="lazy" width="1200" height="900">
+                          <?php endif; ?>
+                        </div>
                         <div class="vd-service-detail">
+                          <span class="vd-service-number"><?= str_pad((string)($serviceIndex + 1), 2, '0', STR_PAD_LEFT) ?></span>
+                          <h4 class="vd-service-name"><?= htmlspecialchars($service['name']) ?></h4>
                           <p><?= htmlspecialchars($service['desc']) ?></p>
                         </div>
-                      </details>
+                      </article>
                     <?php endforeach; ?>
                   </div>
                 </div>
