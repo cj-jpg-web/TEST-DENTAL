@@ -160,6 +160,9 @@
 .vd-landing-hero-orbit--one { top: -13rem; right: -11rem; width: 31rem; height: 31rem; }
 .vd-landing-hero-orbit--two { right: 10%; bottom: -11rem; width: 21rem; height: 21rem; }
 
+.vd-landing-page h1, .vd-landing-page h2, .vd-landing-page h3, .vd-landing-page h4,
+.vd-landing-facts strong, .vd-landing-process .vd-landing-steps li > span { font-variant-numeric: lining-nums; }
+
 /* Facts strip */
 .vd-landing-facts { background: var(--landing-ink); color: #fffaf0; }
 .vd-landing-facts ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 auto; padding-block: 1.6rem; list-style: none; }
@@ -421,6 +424,10 @@
     .vd-landing-footer nav { flex-direction: column; justify-content: flex-start; }
 }
 @media (max-width: 520px) {
+    .vd-service-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .vd-service-detail { padding: .85rem .85rem 1.1rem; }
+    .vd-service-name { font-size: 1.2rem; }
+    .vd-service-detail p { font-size: .82rem; line-height: 1.55; }
     .vd-landing-hero-media { background: var(--landing-gold); }
     .vd-landing-hero-media img { object-position: 72% 20%; }
 }
